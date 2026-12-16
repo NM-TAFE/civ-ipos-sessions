@@ -1,3 +1,22 @@
+# IPOS Class Sessions
+
+Class demos, activities and resources for the IPOS cluster at North Metropolitan TAFE.
+
+Browse the sessions on the [class website](https://nm-tafe.github.io/civ-ipos-sessions/).
+
+## What's in This Repository
+
+| Folder                         | Contents                                        |
+| ------------------------------ | ----------------------------------------------- |
+| `week1` – `week15`             | Session outlines, in-class demos and activities |
+| [`assessments`](assessments)   | Portfolio and final project guides              |
+| [`org`](org)                   | Git onboarding guide and code style guide       |
+| [`resources`](resources)       | Extra notebooks and helper scripts              |
+
+Each semester has its own branch, named by year and semester (e.g. `2027S1`). Use the branch for **your** semester wherever you see `<BRANCH_NAME>` below.
+
+---
+
 ## Keeping Your Branch Up to Date with the Original Repository
 
 When you're working on a GitHub project from a **fork**, you need to make sure your branch stays updated with the latest changes from the original (upstream) repository.
@@ -8,13 +27,13 @@ Here's how to do that **without overwriting your own work**.
 
 ## Step 1: Fork the Repository
 
-1. Go to the GitHub repository provided by your instructor.
+1. Go to the [class repository](https://github.com/NM-TAFE/civ-ipos-sessions).
 2. Click **"Fork"** (top-right corner).
 3. Clone **your fork** to your computer:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/REPO_NAME.git
-cd REPO_NAME
+git clone https://github.com/YOUR_USERNAME/civ-ipos-sessions.git
+cd civ-ipos-sessions
 ```
 
 ---
@@ -36,17 +55,24 @@ git remote -v
 Expected output:
 
 ```
-origin    https://github.com/YOUR_USERNAME/REPO_NAME.git (fetch)
-origin    https://github.com/YOUR_USERNAME/REPO_NAME.git (push)
+origin    https://github.com/YOUR_USERNAME/civ-ipos-sessions.git (fetch)
+origin    https://github.com/YOUR_USERNAME/civ-ipos-sessions.git (push)
 upstream  https://github.com/NM-TAFE/civ-ipos-sessions.git (fetch)
 upstream  https://github.com/NM-TAFE/civ-ipos-sessions.git (push)
+```
+
+Then create your own working branch from your semester's branch:
+
+```bash
+git fetch upstream
+git switch --no-track -c your-branch-name upstream/<BRANCH_NAME>
 ```
 
 ---
 
 ## Step 3: Pull Updates from Upstream
 
-To get the latest changes from the **smesters branch** branch of the original repo into **your own branch**, follow either **merge** or **rebase** instructions below.
+To get the latest changes from your **semester's branch** in the original repo into **your own branch**, follow either **merge** or **rebase** instructions below.
 
 ---
 
@@ -57,7 +83,7 @@ This is safer and easier for beginners.
 1. Switch to the branch you're working on:
 
    ```bash
-   git checkout your-branch-name
+   git switch your-branch-name
    ```
 
 2. Fetch the latest changes from upstream:
@@ -85,10 +111,10 @@ This is safer and easier for beginners.
 
 This keeps your history cleaner, but should only be used **before pushing your branch** to GitHub.
 
-1. Checkout your working branch:
+1. Switch to your working branch:
 
    ```bash
-   git checkout your-branch-name
+   git switch your-branch-name
    ```
 
 2. Fetch latest updates from upstream:
@@ -97,7 +123,7 @@ This keeps your history cleaner, but should only be used **before pushing your b
    git fetch upstream
    ```
 
-3. Rebase your branch onto upstream/main:
+3. Rebase your branch onto your semester's branch:
 
    ```bash
    git rebase upstream/<BRANCH_NAME>
@@ -129,3 +155,9 @@ This keeps your history cleaner, but should only be used **before pushing your b
 | Creates a merge commit           | Rewrites commit history                         |
 | Keeps record of when you merged  | Avoids extra merge commits                      |
 | Safe for shared branches         | Should only be done before pushing or with care |
+
+---
+
+## License
+
+Code is licensed under the [MIT License](LICENSE).
